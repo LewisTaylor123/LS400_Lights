@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Show Mode Controller</title>
+
+<style>
+body{
+    margin:0;background:#0a0a0a;color:white;text-align:center;font-family:Arial;
+    display:flex;align-items:center;justify-content:center;height:100vh;
+    background:
+        radial-gradient(circle at 10% -20%,rgba(255,0,0,0.35),transparent 55%),
+        radial-gradient(circle at 90% 120%,rgba(200,0,60,0.4),transparent 55%),
+        radial-gradient(circle at 50% 50%,#050007,#000011 60%,#000000 100%);
+}
+h1{
+    font-size:36px;letter-spacing:9px;font-weight:900;color:#ff001e;margin-bottom:28px;
+    text-shadow:0 0 22px red,0 0 50px red;
+}
+.panel{
+    width:90%;max-width:520px;background:#0a0a0aee;padding:30px;border-radius:18px;
+    border:1px solid #ff0033;box-shadow:0 0 35px #ff000099;
+}
+
+/* MODE BUTTONS */
+.sm-btn{
+    display:block;width:100%;margin:12px 0;padding:16px;font-size:14px;
+    text-transform:uppercase;letter-spacing:4px;font-weight:700;cursor:pointer;
+    border-radius:12px;border:2px solid #ff0000;background:#200;
+    color:#ff4949;box-shadow:0 0 18px #ff0000aa inset;transition:.25s;
+}
+.sm-btn:hover{
+    transform:scale(1.06);box-shadow:0 0 25px red,0 0 25px red inset;color:white;
+}
+
+/* ACTIVE SELECTED MODE → GREEN */
+.active{
+    background:#003311;
+    border-color:#29ff73 !important;
+    color:#29ff73 !important;
+    box-shadow:0 0 18px #29ff73 inset,0 0 18px #00ff8c;
+    transform:scale(1.06);
+}
+
+#status{
+    margin-top:16px;
+    font-size:14px;
+    letter-spacing:3px;
+    color:#ff4646;
+}
+
+.back{margin-top:22px;color:#aaa;font-size:12px;cursor:pointer;}
+.back:hover{color:#fff;}
+</style>
+
+<script>
+function selectMode(m){
+    fetch("/cmd?mode="+m); // send selection to ESP32
+}
+
+// LIVE UI UPDATE + HIGHLIGHT SELECTED BUTTON
+setInterval(async ()=>{
+    let r = await fetch('/live').then(res=>res.json()).catch(()=>0);
+    if(!r) return;
+
+    const s=r.s; // CURRENT MODE FROM ESP32
+
+    document.getElementById("status").innerText=
+        s==0?"Current Mode: LOOP ALL":
+        s==1?"Current Mode: RANDOM FLICKER":
+        s==2?"Current Mode: MEXICAN WAVE":
+        s==3?"Current Mode: KNIGHT RIDER":"Current: Unknown";
+
+    // highlight buttons
+    let btns=document.querySelectorAll(".sm-btn");
+    btns.forEach(b=>b.classList.remove("active"));
+    document.getElementById("btn"+s)?.classList.add("active");
+
+},300);
+</script>
+</head>
+
+<body>
+<div class="panel">
+    <h1>SHOW MODE CONTROL</h1>
+
+    <button id="btn0" class="sm-btn" onclick="selectMode(0)">LOOP ALL (DEFAULT)</button>
+    <button id="btn1" class="sm-btn" onclick="selectMode(1)">RANDOM FLICKER</button>
+    <button id="btn2" class="sm-btn" onclick="selectMode(2)">MEXICAN WAVE</button>
+    <button id="btn3" class="sm-btn" onclick="selectMode(3)">KNIGHT RIDER</button>
+
+    <div id="status">Connecting...</div>
+
+    <div class="back" onclick="window.location='/'">← BACK TO CLUSTER</div>
+</div>
+</body>
+</html>

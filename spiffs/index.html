@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>LS400 Tail Lights</title>
+
+<style>
+    :root{
+        --red-main:#ff001e;
+        --red-deep:#4d0008;
+        --accent:#29ff73;
+        --panel-bg:rgba(5,5,10,0.82);
+        --panel-border:#ff1a38;
+        --text-soft:#c4c4c4;
+    }
+
+    *{
+        box-sizing:border-box;
+    }
+
+    body{
+        margin:0;
+        font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Helvetica,Arial,sans-serif;
+        color:#ffffff;
+        text-align:center;
+        background:
+            radial-gradient(circle at 10% -20%,rgba(255,0,0,0.35),transparent 55%),
+            radial-gradient(circle at 90% 120%,rgba(200,0,60,0.4),transparent 55%),
+            radial-gradient(circle at 50% 50%,#050007,#000011 60%,#000000 100%);
+        min-height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        overflow:hidden;
+    }
+
+    body::before{
+        content:"";
+        position:fixed;
+        inset:-40vh;
+        background:conic-gradient(from 0deg,
+            rgba(255,0,64,0.18),
+            rgba(255,0,0,0.02),
+            rgba(0,0,0,0.0),
+            rgba(255,0,0,0.12),
+            rgba(0,0,0,0.0),
+            rgba(255,60,0,0.18),
+            rgba(0,0,0,0.0),
+            rgba(255,0,100,0.20));
+        filter:blur(65px);
+        opacity:0.6;
+        mix-blend-mode:screen;
+        animation:spinGlow 32s linear infinite;
+        pointer-events:none;
+        z-index:-2;
+    }
+
+    body::after{
+        content:"";
+        position:fixed;
+        inset:0;
+        background:
+            radial-gradient(ellipse at center,transparent 0%,transparent 45%,rgba(0,0,0,0.6) 100%),
+            repeating-linear-gradient(
+                to bottom,
+                rgba(255,255,255,0.01) 0,
+                rgba(255,255,255,0.01) 1px,
+                rgba(0,0,0,0.06) 2px,
+                rgba(0,0,0,0.08) 3px);
+        mix-blend-mode:soft-light;
+        pointer-events:none;
+        z-index:-1;
+    }
+
+    @keyframes spinGlow{
+        0%{transform:rotate(0deg) scale(1);}
+        100%{transform:rotate(360deg) scale(1.1);}
+    }
+
+    .frame-wrap{
+        width:100%;padding:32px 14px;max-width:640px;position:relative;
+    }
+
+    h1{
+        font-size:32px;margin:0 0 10px 0;letter-spacing:9px;font-weight:900;
+        color:var(--red-main);text-transform:uppercase;
+        text-shadow:0 0 22px red,0 0 50px red;
+        animation:headingPulse 3.5s ease-in-out infinite;
+    }
+
+    @keyframes headingPulse{
+        0%{text-shadow:0 0 16px rgba(255,0,40,0.7),0 0 34px rgba(255,0,0,0.7);}
+        50%{text-shadow:0 0 24px rgba(255,0,80,1),0 0 70px rgba(255,0,0,1);}
+        100%{text-shadow:0 0 14px rgba(255,0,40,0.8),0 0 30px rgba(255,0,0,0.7);}
+    }
+
+    .subtitle{
+        font-size:11px;letter-spacing:0.25em;text-transform:uppercase;
+        color:var(--text-soft);opacity:0.68;margin-bottom:22px;
+    }
+
+    .panel{
+        width:100%;max-width:520px;margin:auto;padding:24px 22px 26px;
+        background:linear-gradient(145deg,rgba(3,3,8,0.95),rgba(20,0,20,0.85));
+        border-radius:18px;border:1px solid rgba(255,0,30,0.55);
+        box-shadow:0 0 32px rgba(0,0,0,0.9),0 0 40px rgba(255,0,0,0.35);
+        position:relative;overflow:hidden;backdrop-filter:blur(22px)saturate(150%);
+    }
+
+    .panel::before{
+        content:"";position:absolute;inset:-40%;
+        background:
+            radial-gradient(circle at 0% 0%,rgba(255,0,0,0.12),transparent 55%),
+            radial-gradient(circle at 100% 100%,rgba(255,0,118,0.25),transparent 55%);
+        opacity:0.9;pointer-events:none;
+    }
+
+    .panel::after{
+        content:"";position:absolute;inset:1px;border-radius:16px;
+        border:1px dashed rgba(255,255,255,0.06);opacity:0.9;pointer-events:none;
+    }
+
+    .panel-inner{position:relative;z-index:5;}
+
+    .toprow{
+        text-align:left;font-size:13px;margin-bottom:14px;letter-spacing:0.12em;
+        text-transform:uppercase;display:flex;justify-content:space-between;color:var(--text-soft);
+    }
+
+    .pill{
+        padding:4px 14px;border-radius:999px;border:1px solid rgba(255,0,0,0.7);
+        font-size:11px;color:#ff6060;background:radial-gradient(circle,#2d0000,#120000 48%,#000 100%);
+        letter-spacing:0.16em;display:inline-flex;align-items:center;gap:6px;
+    }
+
+    .pill.on{border-color:var(--accent);color:var(--accent);}
+
+    .lightblock{
+        display:flex;justify-content:space-between;gap:40px;margin-top:22px;align-items:center;
+    }
+
+    .lside,.rside{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+
+    .light{
+        width:96px;height:60px;background:#220000;border-radius:7px;
+        border:1px solid rgba(255,0,0,0.7);box-shadow:inset 0 0 16px #300;
+        opacity:.25;transition:opacity .06s linear, transform .06s linear, box-shadow .06s linear;
+    }
+
+    .light-active{
+        opacity:1;transform:scale(1.03);
+        box-shadow:0 0 18px red,0 0 40px red inset;
+    }
+
+    .lblrow{
+        text-align:left;margin-top:18px;font-size:13px;letter-spacing:0.14em;
+        text-transform:uppercase;color:var(--text-soft);
+        display:flex;justify-content:space-between;
+    }
+
+    /* SHOW MODE BUTTON */
+    #showbtn{
+        position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+        padding:14px 38px;font-size:14px;font-weight:700;letter-spacing:4px;
+        text-transform:uppercase;color:#ff4f4f;
+        background:linear-gradient(120deg,#200,#500,#900,#f00);
+        border-radius:14px;border:1px solid red;
+        box-shadow:0 0 18px #f00a,0 0 32px #700 inset;
+        opacity:0;pointer-events:none;transition:.25s;z-index:9999;
+    }
+</style>
+
+<script>
+let banks=[0,0,0,0,0,0,0,0];
+const POLL_MS = 20;
+const FAIL_BACKOFF_MS = 120;
+
+function upd(){
+    for(let i=0;i<8;i++){
+        const e=document.getElementById('b'+i);
+        const p=banks[i]/255;
+        e.style.opacity = p>0 ? .25+(p*.75) : .15;
+        if(p>0.05)e.classList.add("light-active");
+        else e.classList.remove("light-active");
+    }
+}
+
+async function loop(){
+    while(1){
+        const started = performance.now();
+        let r = 0;
+        try{
+            r = await fetch(`/live?t=${Date.now()}`, { cache: 'no-store' }).then(v=>v.json());
+        }catch(_e){
+            r = 0;
+        }
+        if(!r){
+            await new Promise(x=>setTimeout(x,FAIL_BACKOFF_MS));
+            continue;
+        }
+
+        banks=r.b; upd();
+        document.getElementById('drl').className=r.d?'pill on':'pill';
+        document.getElementById('brk').className=r.k?'pill on':'pill';
+        document.getElementById('mode').innerHTML=r.m==1?'SHOW':'NORMAL';
+
+        /* show control button appears ONLY in SHOW mode */
+        if(r.m==1){
+            showbtn.style.opacity="1";
+            showbtn.style.pointerEvents="auto";
+        }else{
+            showbtn.style.opacity="0";
+            showbtn.style.pointerEvents="none";
+        }
+
+        const elapsed = performance.now() - started;
+        const waitMs = Math.max(0, POLL_MS - elapsed);
+        await new Promise(x=>setTimeout(x, waitMs));
+    }
+}
+window.onload=loop;
+</script>
+</head>
+
+
+<body>
+<div class="frame-wrap">
+    <h1>LS400 TAIL LIGHTS</h1>
+    <div class="subtitle">VIRTUAL CLUSTER · LIVE TELEMETRY</div>
+
+    <div class="panel"><div class="panel-inner">
+
+        <div class="toprow">
+            <div>ESP32 Rear Lamp Controller</div>
+            <div>MODE <span id="mode" class="pill">NORMAL</span></div>
+        </div>
+
+        <div class="lightblock">
+            <div class="lside">
+                <div class="light" id="b0"></div><div class="light" id="b2"></div>
+                <div class="light" id="b1"></div><div class="light" id="b3"></div>
+            </div>
+            <div class="rside">
+                <div class="light" id="b4"></div><div class="light" id="b6"></div>
+                <div class="light" id="b5"></div><div class="light" id="b7"></div>
+            </div>
+        </div>
+
+        <div class="lblrow">DRL INPUT <span id="drl" class="pill">OFF</span></div>
+        <div class="lblrow">BRAKE INPUT <span id="brk" class="pill">OFF</span></div>
+
+    </div></div>
+</div>
+
+<!-- BUTTON TO OPEN SHOW MODE PAGE -->
+<button id="showbtn" onclick="location.href='/showmode.html'">SHOW MODE CONTROL</button>
+
+</body>
+</html>
